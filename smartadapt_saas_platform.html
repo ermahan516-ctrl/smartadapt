@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAdapt - Мектептерге арналған AI & AR SaaS Платформасы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind config for custom styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        brand: {
+                            indigo: '#4f46e5',
+                            purple: '#7c3aed',
+                            dark: '#0f172a',
+                            slate: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .ar-scanline {
+            background: linear-gradient(to bottom, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.4) 50%, rgba(34, 197, 94, 0) 100%);
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .pulse-soft {
+            animation: soft-pulse 2s infinite;
+        }
+        @keyframes soft-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+<!-- HEADER / NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-brand-indigo flex items-center justify-center text-white font-black text-xl shadow-lg shadow-primary-500/20">
+                    S
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 to-brand-indigo bg-clip-text text-transparent">SmartAdapt</span>
+                    <span class="text-xs block text-primary-600 font-semibold tracking-wider">AI & AR SCHOOLS</span>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-primary-600 transition-colors">Жоба туралы</a>
+                <a href="#problem" class="hover:text-primary-600 transition-colors">Мәселе</a>
+                <a href="#solution" class="hover:text-primary-600 transition-colors">Шешім</a>
+                <a href="#features" class="hover:text-primary-600 transition-colors">Мүмкіндіктер</a>
+                <a href="#demo" class="hover:text-primary-600 transition-colors flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    Платформа Демосы
+                </a>
+                <a href="#pricing" class="hover:text-primary-600 transition-colors">Тарифтер</a>
+                <a href="#faq" class="hover:text-primary-600 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Buttons -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors">Байланысу</a>
+                <a href="#demo" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-slate-900/10 hover:shadow-lg">
+                    Платформаны Көру
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Жоба туралы</a>
+        <a href="#problem" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Мәселе</a>
+        <a href="#solution" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Шешім</a>
+        <a href="#features" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Мүмкіндіктер</a>
+        <a href="#demo" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-red-600 bg-red-50 hover:bg-red-100">Платформа Демосы (Live)</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Тарифтер</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">FAQ</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Байланыс</a>
+    </div>
+</header>
+
+<!-- 1. HERO BANNER -->
+<section id="about" class="relative overflow-hidden pt-12 pb-20 md:py-32 bg-gradient-to-b from-white via-slate-50 to-white">
+    <!-- Grid decorative background -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Text Content -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <!-- SaaS Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-100 text-primary-800 text-xs font-bold uppercase tracking-wider mx-auto lg:mx-0 shadow-sm border border-primary-200">
+                    <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+                    Мектептерге арналған SaaS-Платформа
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                    Оқушыларды бейімдеу және буллингтің алдын алуға арналған <span class="bg-gradient-to-r from-primary-600 to-brand-indigo bg-clip-text text-transparent">AI & AR платформасы</span>
+                </h1>
+                
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                    SmartAdapt — мектеп оқушыларының эмоционалдық жағдайын бақылап, мектепке жаңа келген балаларды психологиялық қолдау және буллинг қауіптерін жасанды интеллект арқылы ерте анықтаудың кешенді жүйесі.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#demo" class="bg-gradient-to-r from-primary-600 to-green-500 hover:from-primary-700 hover:to-green-600 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-primary-600/20 hover:shadow-xl hover:shadow-primary-600/30 text-center flex items-center justify-center gap-2">
+                        <span>Демонстрацияны көру</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <a href="#contact" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-md text-center">
+                        Мектепке енгізу сұранысы
+                    </a>
+                </div>
+
+                <!-- Live counters -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <span class="block text-3xl font-extrabold text-slate-900">98%</span>
+                        <span class="text-xs text-slate-500">Бейімделу тиімділігі</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl font-extrabold text-slate-900">100%</span>
+                        <span class="text-xs text-slate-500">Қазақ тіліндегі контент</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl font-extrabold text-slate-900">15мин</span>
+                        <span class="text-xs text-slate-500">Жылдам орнату</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual 3D/AR Sandbox Preview Graphic -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-[400px] aspect-[4/5] bg-gradient-to-tr from-slate-900 to-brand-dark rounded-[2.5rem] p-4 shadow-2xl border-4 border-slate-800 overflow-hidden ring-12 ring-slate-900/10">
+                    <!-- Phone Notch -->
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-full z-20"></div>
+
+                    <!-- Screen Content -->
+                    <div class="relative w-full h-full rounded-[2rem] overflow-hidden bg-slate-950 flex flex-col justify-between p-6">
+                        <!-- AR Scan Grid/Overlay -->
+                        <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000000_15px,rgba(34,197,94,0.05)_16px),linear-gradient(to_bottom,#00000000_15px,rgba(34,197,94,0.05)_16px)] bg-[size:20px_20px]"></div>
+                        <div class="absolute inset-x-0 h-24 ar-scanline z-10 pointer-events-none"></div>
+
+                        <!-- AR Top HUD -->
+                        <div class="relative z-10 flex items-center justify-between mt-4">
+                            <span class="bg-primary-900/80 border border-primary-500/30 text-primary-400 text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary-500 animate-ping"></span>
+                                AR_MODE: ACTIVE
+                            </span>
+                            <span class="text-[10px] text-white/50 font-mono">ID: 412_SCHOOL</span>
+                        </div>
+
+                        <!-- AR Avatar Simulation / Main Graphic -->
+                        <div class="relative z-10 my-auto flex flex-col items-center justify-center py-6 text-center">
+                            <!-- Glowing ring wrapper -->
+                            <div class="relative w-40 h-40 rounded-full border-2 border-dashed border-primary-500/30 flex items-center justify-center p-3 pulse-soft">
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary-500/10 to-transparent blur-md"></div>
+                                <!-- Avatar -->
+                                <div class="w-full h-full rounded-full bg-slate-800 border-2 border-primary-500/80 flex flex-col items-center justify-center relative overflow-hidden">
+                                    <svg class="w-16 h-16 text-primary-400 mt-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                    <div class="absolute bottom-1 bg-primary-500/95 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded">
+                                        Buddy AI
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-white/60 mt-4 max-w-[240px]">
+                                Камераны мектеп қабырғасына жақындатып, интерактивті карта мен тапсырмаларды ашыңыз
+                            </p>
+                        </div>
+
+                        <!-- AR Bottom HUD Metrics -->
+                        <div class="relative z-10 grid grid-cols-2 gap-2 bg-slate-900/95 border border-white/10 rounded-2xl p-3 backdrop-blur-md">
+                            <div>
+                                <span class="block text-[9px] text-white/40 uppercase">Бейімделу индексі</span>
+                                <span class="text-sm font-bold text-primary-400">92% (Жоғары)</span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-white/40 uppercase">Буллинг Қаупі</span>
+                                <span class="text-sm font-bold text-green-400">Төмен (0.02)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Badges outside mobile representation -->
+                <div class="absolute top-1/4 -left-6 bg-white shadow-xl rounded-2xl p-4 border border-slate-100 hidden sm:flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
+                        🔥
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Буллингтің алдын алу</p>
+                        <p class="text-sm font-bold text-slate-900">94%-ға төмендеу</p>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-1/4 -right-6 bg-white shadow-xl rounded-2xl p-4 border border-slate-100 hidden sm:flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600">
+                        ⚡
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Оқушыларды диагностикалау</p>
+                        <p class="text-sm font-bold text-slate-900">Автоматтандырылған</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. THE PROBLEM SECTION -->
+<section id="problem" class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(34,197,94,0.1),transparent_40%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-400 font-bold bg-primary-950/50 border border-primary-500/20 px-3 py-1 rounded-full">Өзекті Мәселелер</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Қазақстан мектептеріндегі басты қиындықтар</h2>
+            <p class="text-slate-400 text-base md:text-lg">Күнделікті мыңдаған оқушы психологиялық қысым мен бейімделу қиындығына тап болады, бірақ оларды ерте анықтайтын бірыңғай жүйе жоқ.</p>
+        </div>
+
+        <!-- Problem Statistics & Cards Grid -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Problem Checklist -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Card 1 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-2xl transition-all">
+                    <span class="text-2xl mt-1">📌</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Жаңа оқушылардың бейімделу қиындығы</h3>
+                        <p class="text-sm text-slate-400">Сынып ауыстырған немесе 1/5-сыныпқа өткен оқушылардың 40%-дан астамы жаңа ортаға үйрене алмай, үлгерімі төмендейді.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-2xl transition-all">
+                    <span class="text-2xl mt-1">📌</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Буллинг жағдайларын жасыру</h3>
+                        <p class="text-sm text-slate-400">Зәбір көрген оқушылардың 80%-ы бұл туралы ата-анасына немесе мұғалімге айтпайды. Мәселе тек асқынған кезде ғана белгілі болады.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-2xl transition-all">
+                    <span class="text-2xl mt-1">📌</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Психологтардың жүктемесінің көп болуы</h3>
+                        <p class="text-sm text-slate-400">Мектептегі бір психологқа 1000+ оқушыдан келеді. Олар әр балаға жеке уақыт бөле алмай, тек қағаз жүзіндегі есептермен шектеледі.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-2xl transition-all">
+                    <span class="text-2xl mt-1">📌</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Тәуекелдерді ерте анықтау құралдарының тапшылығы</h3>
+                        <p class="text-sm text-slate-400">Қағаз форматтағы сауалнамалардың сенімділігі төмен, оларды талдау апталап уақыт алады. Мектептерде жедел әрекет ету құралдары жоқ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Presentation Graphics -->
+            <div class="lg:col-span-6 space-y-6 bg-slate-800/30 p-8 rounded-3xl border border-slate-700/30">
+                <h3 class="text-xl font-bold border-b border-slate-700 pb-4">Қазақстандағы ресми статистика</h3>
+
+                <div class="space-y-6">
+                    <!-- Progress Stats 1 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-300">Жалпы мектептер саны (Мемлекеттік & Жеке)</span>
+                            <span class="font-bold text-primary-400">7,800+ мектеп</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-primary-500 to-green-400 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Stats 2 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-300">Жалпы оқушылар саны</span>
+                            <span class="font-bold text-primary-400">3.8 млн + оқушы</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-primary-500 to-green-400 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bullet point focus stats -->
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="bg-slate-800/80 p-5 rounded-2xl border border-red-500/20 text-center">
+                            <span class="block text-3xl font-extrabold text-red-500">25.3%</span>
+                            <span class="text-xs text-slate-400 block mt-1">Жасөспірімдер тұрақты немесе эпизодтық буллингке ұшырайды</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-5 rounded-2xl border border-orange-500/20 text-center">
+                            <span class="block text-3xl font-extrabold text-orange-400">1 : 1200</span>
+                            <span class="text-xs text-slate-400 block mt-1">Бір психологқа жүктелетін оқушылар саны</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. THE SOLUTION SECTION -->
+<section id="solution" class="py-20 md:py-28 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-20">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Инновациялық Шешім</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">SmartAdapt қалай жұмыс істейді?</h2>
+            <p class="text-slate-600 text-base md:text-lg">Платформа 4 негізгі модульден тұрады, олар бірігіп мектептің толыққанды қауіпсіз цифрлық экожүйесін құрайды.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- AI module -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-primary-500/50 p-6 rounded-3xl transition-all hover:shadow-xl group">
+                <div class="w-12 h-12 bg-primary-100 text-primary-600 rounded-2xl flex items-center justify-center font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+                    🤖
+                </div>
+                <h3 class="text-xl font-bold text-slate-950 mb-3">AI Модулі</h3>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2">
+                        <span class="text-primary-500">✔</span> Интерактивті сауалнама
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-primary-500">✔</span> Эмоционалдық бағалау
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-primary-500">✔</span> Тәуекелді ерте анықтау
+                    </li>
+                </ul>
+            </div>
+
+            <!-- AR module -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-brand-indigo/50 p-6 rounded-3xl transition-all hover:shadow-xl group">
+                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+                    🕶
+                </div>
+                <h3 class="text-xl font-bold text-slate-950 mb-3">AR Модулі</h3>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2">
+                        <span class="text-indigo-500">✔</span> Виртуалды экскурсия
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-indigo-500">✔</span> QR навигация
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-indigo-500">✔</span> Интерактивті квест-ойын
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Buddy System -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-orange-500/50 p-6 rounded-3xl transition-all hover:shadow-xl group">
+                <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+                    🤝
+                </div>
+                <h3 class="text-xl font-bold text-slate-950 mb-3">Buddy Жүйесі</h3>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2">
+                        <span class="text-orange-500">✔</span> Тәлімгер таңдау
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-orange-500">✔</span> Жаңа оқушыны сүйемелдеу
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-orange-500">✔</span> Әлеуметтік интеграция
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Psychologist Panel -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-purple-500/50 p-6 rounded-3xl transition-all hover:shadow-xl group">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+                    📊
+                </div>
+                <h3 class="text-xl font-bold text-slate-950 mb-3">Психолог Панелі</h3>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2">
+                        <span class="text-purple-500">✔</span> Автоматты аналитика
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-purple-500">✔</span> Тәуекел картасы
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-purple-500">✔</span> Салыстырмалы есептер
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. KEY FEATURES SECTION -->
+<section id="features" class="py-20 md:py-28 bg-slate-50 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Кең мүмкіндіктер</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Қауіпсіз мектеп қалыптастыру құралдары</h2>
+            <p class="text-slate-600">Әрбір сынып, әрбір бала және мектеп әкімшілігі үшін арнайы әзірленген цифрлық құралдар кешені.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">🩺</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">AI Диагностика</h3>
+                <p class="text-sm text-slate-600">Баланың психологиялық жағдайын бақылауға арналған ғылыми зерттелген ойын түріндегі сауалнамалар жүйесі.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">📈</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Оқушының бейімделу индексі</h3>
+                <p class="text-sm text-slate-600">Мектеп өміріне, жаңа сыныптастарына және пәндерге бейімделу процесін көрсететін динамикалық пайыздық көрсеткіш.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">🚨</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Буллинг индикаторы</h3>
+                <p class="text-sm text-slate-600">Балалардың жауаптарына талдау жасай отырып, жасырын қысым мен эмоционалды деструктивті жағдайларды ерте хабарлау жүйесі.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">🗺</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">AR мектеп картасы</h3>
+                <p class="text-sm text-slate-600">Телефон камерасы арқылы мектеп ішінде оңай бағдарлау, кабинеттерді жылдам табу және интерактивті танысу.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">🛡</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Buddy System</h3>
+                <p class="text-sm text-slate-600">Жоғары сынып оқушылары мен тәжірибелі еріктілердің жаңа келген балаларды жеке қолдауы мен достық көмегі.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-slate-300 transition-all shadow-sm">
+                <div class="text-3xl mb-4">📋</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Аналитикалық панель</h3>
+                <p class="text-sm text-slate-600">Мектеп директоры мен психологтарына арналған, нақты уақыт режимінде жалпы мектептегі ахуалды көрсететін бақылау тақтасы.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. INTERACTIVE PLATFORM DEMO (LIVE SANDBOX) -->
+<section id="demo" class="py-20 md:py-28 bg-slate-900 text-white relative">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,197,94,0.15),transparent_50%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+            <span class="text-xs uppercase tracking-widest text-primary-400 font-bold bg-primary-950/70 border border-primary-500/20 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-primary-500 animate-ping"></span>
+                LIVE INTERACTIVE SANDBOX
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Платформа интерфейсін сынап көріңіз</h2>
+            <p class="text-slate-400 text-sm md:text-base">Грант комиссиясына және мектеп әкімшілігіне арналған интерактивті прототип. Рөлдерді таңдап, платформа жұмысын бақылаңыз.</p>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8 bg-slate-800 p-2 rounded-2xl max-w-2xl mx-auto border border-slate-700/50">
+            <button onclick="switchSandboxTab('student')" id="btn-student" class="flex-1 min-w-[120px] px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all bg-primary-600 text-white">
+                👨‍🎓 Оқушы
+            </button>
+            <button onclick="switchSandboxTab('psychologist')" id="btn-psychologist" class="flex-1 min-w-[120px] px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white">
+                🧠 Психолог
+            </button>
+            <button onclick="switchSandboxTab('teacher')" id="btn-teacher" class="flex-1 min-w-[120px] px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white">
+                👩‍🏫 Мұғалім
+            </button>
+            <button onclick="switchSandboxTab('director')" id="btn-director" class="flex-1 min-w-[120px] px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white">
+                💼 Директор
+            </button>
+        </div>
+
+        <!-- Sandbox Body Wrapper -->
+        <div class="bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl relative">
+            
+            <!-- Dynamic Sandbox Tabs -->
+            <!-- TAB 1: STUDENT -->
+            <div id="tab-student" class="sandbox-tab p-6 md:p-8 space-y-6">
+                <!-- Header of dashboard -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xl">
+                            👦
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">Әлихан Саматов</h4>
+                            <p class="text-xs text-slate-400">7 "А" сынып оқушысы • ID: 220941</p>
+                        </div>
+                    </div>
+                    <!-- Stats badge -->
+                    <div class="flex items-center gap-4 bg-slate-900 border border-slate-800 p-3 rounded-2xl w-full md:w-auto">
+                        <div>
+                            <span class="block text-[10px] text-slate-400">Бейімделу көрсеткіші</span>
+                            <span class="text-base font-bold text-primary-400">89% (Өте жақсы)</span>
+                        </div>
+                        <div class="w-2 h-10 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="bg-primary-500 h-[89%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Daily Mood checkin -->
+                    <div class="lg:col-span-4 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h5 class="text-sm font-bold text-slate-200">Бүгінгі эмоционалды жағдайыңды таңда:</h5>
+                        <p class="text-xs text-slate-400">Жасанды интеллект сізге сәйкес мазмұнды ұсынады</p>
+                        
+                        <!-- Emoji selector -->
+                        <div class="grid grid-cols-5 gap-2 pt-2">
+                            <button onclick="setMood('happy')" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-xl text-xl transition-all border border-slate-700 hover:border-primary-500">😊</button>
+                            <button onclick="setMood('neutral')" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-xl text-xl transition-all border border-slate-700 hover:border-primary-500">😐</button>
+                            <button onclick="setMood('sad')" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-xl text-xl transition-all border border-slate-700 hover:border-red-500">😢</button>
+                            <button onclick="setMood('stressed')" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-xl text-xl transition-all border border-slate-700 hover:border-orange-500">🤯</button>
+                            <button onclick="setMood('angry')" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-xl text-xl transition-all border border-slate-700 hover:border-red-600">😠</button>
+                        </div>
+                        
+                        <!-- Feedback Box -->
+                        <div id="mood-feedback" class="bg-primary-950/40 border border-primary-500/30 p-3.5 rounded-xl text-xs text-primary-300">
+                            Керемет! Бүгінгі күн сәтті өтсін. Тапсырмаларды орындауды ұмытпаңыз.
+                        </div>
+                    </div>
+
+                    <!-- Tasks and achievements -->
+                    <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h5 class="text-sm font-bold text-slate-200">Тапсырмалар (Оқушы бейімделуі үшін)</h5>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">2/3 орындалды</span>
+                        </div>
+
+                        <!-- Tasks checklist -->
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-slate-800/40 border border-slate-800 rounded-xl cursor-pointer hover:bg-slate-800/80 transition-all">
+                                <input type="checkbox" checked disabled class="w-4 h-4 text-primary-600 bg-slate-700 border-slate-600 rounded">
+                                <div class="text-xs">
+                                    <p class="font-bold line-through text-slate-500">АР-мен мектеп бойынша экскурсия</p>
+                                    <p class="text-[10px] text-slate-500">Мектеппен интерактивті танысу</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 bg-slate-800/40 border border-slate-800 rounded-xl cursor-pointer hover:bg-slate-800/80 transition-all">
+                                <input type="checkbox" checked disabled class="w-4 h-4 text-primary-600 bg-slate-700 border-slate-600 rounded">
+                                <div class="text-xs">
+                                    <p class="font-bold line-through text-slate-500">Бастапқы AI сауалнамадан өту</p>
+                                    <p class="text-[10px] text-slate-500">Психологиялық бейне тестілеу</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 bg-slate-800/40 border border-slate-800 rounded-xl cursor-pointer hover:bg-slate-800/80 transition-all">
+                                <input type="checkbox" class="w-4 h-4 text-primary-600 bg-slate-700 border-slate-600 rounded focus:ring-0 focus:ring-offset-0" onchange="toggleStudentTask(this)">
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-200">Buddy-мен кездесіп, сөйлесу</p>
+                                    <p class="text-[10px] text-slate-400">Тәлімгермен бейресми таныстық</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- AR & Buddy matching quick section -->
+                    <div class="lg:col-span-3 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h5 class="text-sm font-bold text-slate-200">Тәлімгер (Buddy)</h5>
+                        <div class="bg-slate-850 border border-slate-800 p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-lg">
+                                🧑‍🎓
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold">Сәбит Жолдасов</p>
+                                <p class="text-[10px] text-slate-400">10 "Б" сыныбы еріктісі</p>
+                            </div>
+                        </div>
+                        <button onclick="simulateBuddyMessage()" class="w-full py-2 bg-gradient-to-r from-primary-600 to-green-500 text-slate-950 font-bold text-xs rounded-xl hover:opacity-95 transition-opacity">
+                            Buddy-ге хабарлама жіберу
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PSYCHOLOGIST -->
+            <div id="tab-psychologist" class="sandbox-tab p-6 md:p-8 space-y-6 hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-xl">
+                            🧠
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">Мақпал Дүкенбаева</h4>
+                            <p class="text-xs text-slate-400">Мектеп педагог-психологі • Кабинет №204</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="triggerAiDiagnosis()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                            🔄 AI диагностика іске қосу
+                        </button>
+                        <button onclick="downloadPsychologistReport()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                            📥 Есепті жүктеу (PDF)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alert of Risk Panel / Bullying Warning list -->
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- High Risk List -->
+                    <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h5 class="text-sm font-bold text-slate-200">Тәуекел тобындағы оқушылар (AI буллинг индикаторы)</h5>
+                            <span class="text-[10px] bg-red-950/80 text-red-400 px-2 py-0.5 rounded-full border border-red-900/50">3 Жоғары қауіп</span>
+                        </div>
+
+                        <!-- Table layout for active risks -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-500">
+                                        <th class="py-2">Аты-жөні</th>
+                                        <th class="py-2">Сыныбы</th>
+                                        <th class="py-2">Бейімделу көрсеткіші</th>
+                                        <th class="py-2 text-right">Әрекет</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-850 hover:bg-slate-900/40">
+                                        <td class="py-3 font-semibold text-slate-200">Арсен Кемелов</td>
+                                        <td class="py-3">8 "В"</td>
+                                        <td class="py-3">
+                                            <span class="text-red-400 font-bold">34% (Төмен)</span>
+                                        </td>
+                                        <td class="py-3 text-right">
+                                            <button onclick="openRiskDetail('Арсен Кемелов', '8 В', '34%')" class="px-2.5 py-1 bg-red-950/50 border border-red-500/30 text-red-400 rounded-lg text-[10px] hover:bg-red-900/30 transition-all">Мәлімет</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-slate-850 hover:bg-slate-900/40">
+                                        <td class="py-3 font-semibold text-slate-200">Мадина Әлиева</td>
+                                        <td class="py-3">6 "А"</td>
+                                        <td class="py-3">
+                                            <span class="text-red-400 font-bold">41% (Мазасыз)</span>
+                                        </td>
+                                        <td class="py-3 text-right">
+                                            <button onclick="openRiskDetail('Мадина Әлиева', '6 А', '41%')" class="px-2.5 py-1 bg-red-950/50 border border-red-500/30 text-red-400 rounded-lg text-[10px] hover:bg-red-900/30 transition-all">Мәлімет</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/40">
+                                        <td class="py-3 font-semibold text-slate-200">Нұрбол Сабыр</td>
+                                        <td class="py-3">9 "Ә"</td>
+                                        <td class="py-3">
+                                            <span class="text-orange-400 font-bold">52% (Орташа)</span>
+                                        </td>
+                                        <td class="py-3 text-right">
+                                            <button onclick="openRiskDetail('Нұрбол Сабыр', '9 Ә', '52%')" class="px-2.5 py-1 bg-orange-950/50 border border-orange-500/30 text-orange-400 rounded-lg text-[10px] hover:bg-orange-950/30 transition-all">Мәлімет</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Diagnostic Panel -->
+                    <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h5 class="text-sm font-bold text-slate-200">Тәуекелдерді автоматты сараптау (AI қорытындысы)</h5>
+                        
+                        <div id="psychologist-ai-panel" class="p-4 bg-slate-950/80 border border-slate-800 rounded-xl space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-mono text-purple-400">
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
+                                AI_MODEL_STATUS: READY
+                            </div>
+                            <p class="text-xs text-slate-300">
+                                Соңғы 14 күнде мектеп бойынша жалпы буллинг қаупі <strong>8.4%</strong>-ға азайды. Сыныптар арасында ең төменгі бейімделу деңгейі - 8 "В" сыныбында байқалады. Психологқа сол сыныппен жеке тренинг өткізу ұсынылады.
+                            </p>
+                            <div class="p-3 bg-purple-950/30 border border-purple-500/20 rounded-lg text-[10px] text-purple-300">
+                                💡 <strong>Ұсыныс:</strong> Арсен Кемеловпен Buddy жүйесін қайта белсендіріп, 10-сынып еріктісін тағайындау қажет.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: TEACHER -->
+            <div id="tab-teacher" class="sandbox-tab p-6 md:p-8 space-y-6 hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-xl">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">Марат Қанатов</h4>
+                            <p class="text-xs text-slate-400">Сынып жетекшісі • 7 "А" сыныбы</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs px-3 py-1.5 rounded-xl font-bold">Жалпы оқушы: 28</span>
+                        <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-xl font-bold">Бейімделді: 26</span>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Class Statistics Dashboard -->
+                    <div class="lg:col-span-6 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h5 class="text-sm font-bold text-slate-200">7 "А" сыныбының бейімделу көрсеткіші</h5>
+                        
+                        <!-- Visual representation of adaptation distribution -->
+                        <div class="space-y-3 pt-2">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                    <span>Толық бейімделген (Жоғары индекс)</span>
+                                    <span class="font-bold text-slate-200">82% (23 оқушы)</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500" style="width: 82%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                    <span>Бейімделу үстінде (Орташа индекс)</span>
+                                    <span class="font-bold text-slate-200">11% (3 оқушы)</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500" style="width: 11%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                    <span>Төмен бейімделу деңгейі (Қауіп тобы)</span>
+                                    <span class="font-bold text-slate-200">7% (2 оқушы)</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-red-500" style="width: 7%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teacher action & alerts -->
+                    <div class="lg:col-span-6 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h5 class="text-sm font-bold text-slate-200">Жедел хабарламалар мен міндеттер</h5>
+                        
+                        <div class="space-y-2">
+                            <div class="p-3 bg-red-950/30 border border-red-500/20 rounded-xl flex justify-between items-center">
+                                <div class="text-xs">
+                                    <p class="font-bold text-red-400">Қауіп сигналы: Ерасыл Болат</p>
+                                    <p class="text-[10px] text-slate-400">Соңғы сауалнамада мазасыздық деңгейі жоғарылаған.</p>
+                                </div>
+                                <button onclick="contactPsychologist('Ерасыл Болат')" class="px-3 py-1.5 bg-red-500 text-slate-950 font-bold text-[10px] rounded-lg hover:bg-red-400 transition-colors">Психологқа жазу</button>
+                            </div>
+
+                            <div class="p-3 bg-slate-850 border border-slate-800 rounded-xl flex justify-between items-center">
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-300">Buddy тағайындау</p>
+                                    <p class="text-[10px] text-slate-400">Жаңа келген оқушы Айша үшін Buddy таңдау қажет.</p>
+                                </div>
+                                <button onclick="assignBuddy()" class="px-3 py-1.5 bg-slate-700 text-white font-bold text-[10px] rounded-lg hover:bg-slate-600 transition-colors">Тағайындау</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: DIRECTOR -->
+            <div id="tab-director" class="sandbox-tab p-6 md:p-8 space-y-6 hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xl">
+                            💼
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">Ермахан Жабаев</h4>
+                            <p class="text-xs text-slate-400">Мектеп Директоры • SmartAdapt Бақылау Тақтасы</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 w-full md:w-auto">
+                        <button onclick="exportExcelReport()" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                            📊 Excel-ге экспорттау
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards for school status -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 block uppercase">Бейімделу индексі</span>
+                        <span class="text-2xl font-black text-emerald-400 mt-1 block">91.4%</span>
+                        <span class="text-[9px] text-emerald-500">▲ +2.3% өткен аймен салыстырғанда</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 block uppercase">Буллинг Инциденттері</span>
+                        <span class="text-2xl font-black text-emerald-400 mt-1 block">0 оқиға</span>
+                        <span class="text-[9px] text-emerald-500">▼ 100% қауіпсіздік</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 block uppercase">Белсенді Buddy-лер</span>
+                        <span class="text-2xl font-black text-indigo-400 mt-1 block">48 оқушы</span>
+                        <span class="text-[9px] text-slate-500">Тәлімгерлік сүйемелдеу белсенді</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 block uppercase">Психолог жүктемесі</span>
+                        <span class="text-2xl font-black text-indigo-400 mt-1 block">-65%-ға аз</span>
+                        <span class="text-[9px] text-emerald-500">AI автоматтандыру арқасында</span>
+                    </div>
+                </div>
+
+                <!-- Strategic recommendations for director -->
+                <div class="bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-3">
+                    <h5 class="text-sm font-bold text-slate-200">Мектеп бойынша стратегиялық AI қорытынды есеп</h5>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Платформа мектептегі жалпы психологиялық климаттың «тұрақты» деңгейде екенін анықтады. Барлық жаңа келген 124 оқушы бейімделудің стандартты кезеңінен сәтті өтті. AR картасының арқасында оқушылардың бағдарсыз қалу жағдайлары мүлдем тіркелмеген. Білім беру басқармасының келесі есебіне деректер дайын.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Custom Notification element within sandbox -->
+        <div id="sandbox-notification" class="hidden mt-4 p-4 bg-primary-600 text-slate-950 font-bold rounded-2xl text-center text-sm transition-all animate-bounce">
+            Хабарлама сәтті жіберілді!
+        </div>
+    </div>
+</section>
+
+<!-- 6. COMPARISON SECTION (АРТЫҚШЫЛЫҚТАР) -->
+<section class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Бәсекелестермен салыстыру</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Неліктен SmartAdapt таңдайды?</h2>
+            <p class="text-slate-600">Дәстүрлі жүйелер мен SmartAdapt мүмкіндіктерін салыстыру кестесі.</p>
+        </div>
+
+        <!-- Comparison Table Wrapper -->
+        <div class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm bg-white">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-900 text-sm font-bold">
+                            <th class="p-6">Мүмкіндіктер</th>
+                            <th class="p-6 bg-primary-50 text-primary-900 font-black flex items-center gap-1.5">
+                                🌟 SmartAdapt
+                            </th>
+                            <th class="p-6 text-slate-400">Басқа жүйелер</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-slate-700 divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">Жасанды Интеллект (AI Диагностика)</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ Қолжетімді</td>
+                            <td class="p-6 text-red-500 font-bold">❌ Жоқ</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">AR Мектеп картасы & Навигация</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ Интеграцияланған</td>
+                            <td class="p-6 text-red-500 font-bold">❌ Жоқ</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">Буллинг профилактикасы</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ Автоматты индикаторлар</td>
+                            <td class="p-6 text-orange-500 font-bold">⚠️ Тек фактіні тіркеу</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">Тәлімгерлік (Buddy жүйесі)</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ Жүйелік қолдау</td>
+                            <td class="p-6 text-red-500 font-bold">❌ Жоқ</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">Мемлекеттік тілді толық қолдау</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ 100% Қазақ тілінде</td>
+                            <td class="p-6 text-orange-500 font-bold">⚠️ Жартылай қолдау</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-semibold text-slate-900">Бейімделу индексін автоматты анықтау</td>
+                            <td class="p-6 bg-primary-50/50 text-emerald-600 font-bold">✔ Жедел көрсеткіш</td>
+                            <td class="p-6 text-red-500 font-bold">❌ Жоқ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. PRICING SECTION -->
+<section id="pricing" class="py-20 md:py-28 bg-slate-50 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Тарифтер</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Қолжетімді және ашық бағалар</h2>
+            <p class="text-slate-600">Мектеп мөлшері мен оқушы санына байланысты тиімді жылдық абоненттік жоспарды таңдаңыз.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            <!-- Starter Plan -->
+            <div class="bg-white border border-slate-200 p-8 rounded-3xl flex flex-col justify-between transition-all hover:shadow-lg">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Шағын мектептер</span>
+                    <h3 class="text-2xl font-black text-slate-900">Starter</h3>
+                    <p class="text-sm text-slate-500">Базалық AI диагностика және адаптация құралдары</p>
+                    <div class="pt-4 border-t border-slate-100">
+                        <span class="text-3xl font-black text-slate-900">300 000 ₸</span>
+                        <span class="text-xs text-slate-400"> / жыл</span>
+                    </div>
+                    <ul class="space-y-3 pt-6 text-sm text-slate-600">
+                        <li class="flex items-center gap-2">✔ 500 оқушыға дейін</li>
+                        <li class="flex items-center gap-2">✔ AI психологиялық диагностика</li>
+                        <li class="flex items-center gap-2">✔ Психолог бақылау тақтасы</li>
+                        <li class="flex items-center gap-2 text-slate-400">❌ AR мектеп картасы</li>
+                        <li class="flex items-center gap-2 text-slate-400">❌ 24/7 Техникалық қолдау</li>
+                    </ul>
+                </div>
+                <div class="pt-8">
+                    <a href="#contact" class="w-full block py-3 text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition-all">
+                        Қосылуға сұраныс
+                    </a>
+                </div>
+            </div>
+
+            <!-- Standard Plan (Popular) -->
+            <div class="bg-slate-900 text-white border-2 border-primary-500 p-8 rounded-3xl flex flex-col justify-between relative transition-all hover:shadow-2xl shadow-primary-500/10">
+                <div class="absolute top-0 right-8 -translate-y-1/2 bg-gradient-to-r from-primary-600 to-green-500 text-slate-950 font-black text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
+                    ЕҢ КӨП ТАҢДАЛАТЫН
+                </div>
+                <div class="space-y-4">
+                    <span class="text-xs font-bold text-primary-400 block uppercase tracking-wider">Орта мектептер</span>
+                    <h3 class="text-2xl font-black text-white">Standard</h3>
+                    <p class="text-sm text-slate-400">AI және AR модульдері толық қамтылған жетекші шешім</p>
+                    <div class="pt-4 border-t border-slate-800">
+                        <span class="text-3xl font-black text-white">500 000 ₸</span>
+                        <span class="text-xs text-slate-400"> / жыл</span>
+                    </div>
+                    <ul class="space-y-3 pt-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2 text-primary-400">✔ 1500 оқушыға дейін</li>
+                        <li class="flex items-center gap-2">✔ AI диагностика + Адаптация индексі</li>
+                        <li class="flex items-center gap-2">✔ AR мектеп навигациясы</li>
+                        <li class="flex items-center gap-2">✔ Buddy тәлімгерлік жүйесі</li>
+                        <li class="flex items-center gap-2 text-slate-500">❌ Жеке серверлік шешім</li>
+                    </ul>
+                </div>
+                <div class="pt-8">
+                    <a href="#contact" class="w-full block py-3 text-center bg-gradient-to-r from-primary-600 to-green-500 text-slate-950 font-black text-sm rounded-xl transition-all shadow-lg shadow-primary-600/20">
+                        Сынап көру
+                    </a>
+                </div>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="bg-white border border-slate-200 p-8 rounded-3xl flex flex-col justify-between transition-all hover:shadow-lg">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Ірі білім ордалары</span>
+                    <h3 class="text-2xl font-black text-slate-900">Premium</h3>
+                    <p class="text-sm text-slate-500">Шексіз оқушы саны және кепілдік берілген жеке қолдау</p>
+                    <div class="pt-4 border-t border-slate-100">
+                        <span class="text-3xl font-black text-slate-900">800 000 ₸</span>
+                        <span class="text-xs text-slate-400"> / жыл</span>
+                    </div>
+                    <ul class="space-y-3 pt-6 text-sm text-slate-600">
+                        <li class="flex items-center gap-2">✔ Шексіз оқушы саны</li>
+                        <li class="flex items-center gap-2">✔ Барлық AI & AR модульдері</li>
+                        <li class="flex items-center gap-2">✔ Жеке интеграция (Kundelik интеграциясы)</li>
+                        <li class="flex items-center gap-2">✔ 24/7 Техникалық қолдау менеджері</li>
+                        <li class="flex items-center gap-2">✔ Толық тоқсандық аналитикалық есептер</li>
+                    </ul>
+                </div>
+                <div class="pt-8">
+                    <a href="#contact" class="w-full block py-3 text-center bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-all">
+                        Бағаны талқылау
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. CASES AND REVIEWS -->
+<section class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Кейстер мен пікірлер</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Пилоттық мектептердегі нәтижелер</h2>
+            <p class="text-slate-600">Қазірдің өзінде SmartAdapt енгізілген мектептердің шынайы көрсеткіштері мен мұғалімдердің пікірлері.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Review 1 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg">
+                        🏫
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">№178 лицей-мектебі</h4>
+                        <p class="text-xs text-slate-500">Алматы қаласы • 6 ай бұрын қосылды</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 italic">
+                    "SmartAdapt-ты енгізгеннен кейін мектеп психологтарының сауалнамаларды қолмен толтырып, оны апталап талдайтын уақыты үнемделді. Платформа мазасыздық деңгейі жоғарылаған оқушыларды дереу анықтап, бізге ескертеді. Балалар AR навигациясын өте жақсы көреді."
+                </p>
+                <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4">
+                    <div>
+                        <span class="block text-2xl font-black text-primary-600">+92%</span>
+                        <span class="text-[10px] uppercase text-slate-500">Бейімделу көрсеткіші</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-black text-primary-600">-70%</span>
+                        <span class="text-[10px] uppercase text-slate-500">Психолог жұмыс уақыты</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg">
+                        🏫
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">№83 IT мектеп-гимназиясы</h4>
+                        <p class="text-xs text-slate-500">Астана қаласы • 3 ай бұрын қосылды</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 italic">
+                    "Buddy жүйесі оқушыларды ұйымшылдыққа баулыды. Жоғары сынып оқушылары өздерін жауапкершілікті сезініп, жаңадан келген балалардың тез дос табуына көмектесуде. Буллинг белгілерінің ерте анықталуы мектеп қауіпсіздігін жаңа деңгейге көтерді."
+                </p>
+                <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4">
+                    <div>
+                        <span class="block text-2xl font-black text-primary-600">-85%</span>
+                        <span class="text-[10px] uppercase text-slate-500">Конфликттер саны</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-black text-primary-600">4.9/5</span>
+                        <span class="text-[10px] uppercase text-slate-500">Мұғалімдердің бағасы</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. FAQ SECTION -->
+<section id="faq" class="py-20 md:py-28 bg-slate-50 border-t border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Ақпарат</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Жиі қойылатын сұрақтар</h2>
+            <p class="text-slate-600">SmartAdapt жүйесі туралы қосымша сұрақтар мен жауаптар.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(1)" class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                    <span>Деректер қауіпсіздігі қалай қамтамасыз етіледі?</span>
+                    <span id="faq-icon-1" class="text-xl text-slate-400 font-normal">+</span>
+                </button>
+                <div id="faq-ans-1" class="hidden p-6 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50">
+                    Иә, барлық оқушылардың деректері қатаң түрде шифрланады. Оқушылардың дербес деректері Қазақстан Республикасының заңнамасына сәйкес тек отандық қауіпсіз серверлерде сақталады. Сондай-ақ, психолог деректерді тек мектеп ішінде өңдей алады.
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(2)" class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                    <span>Мектепке жүйені енгізу үшін қанша уақыт қажет?</span>
+                    <span id="faq-icon-2" class="text-xl text-slate-400 font-normal">+</span>
+                </button>
+                <div id="faq-ans-2" class="hidden p-6 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50">
+                    Стандартты қосылу уақыты небәрі 1 жұмыс күнін алады. Мектеп әкімшілігіне арнайы сілтемелер мен нұсқаулықтар жіберіледі. Мектепті платформаға қосу мен орнату толығымен автоматтандырылған.
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(3)" class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                    <span>АР (AR) функциясы үшін қандай құрылғылар қажет?</span>
+                    <span id="faq-icon-3" class="text-xl text-slate-400 font-normal">+</span>
+                </button>
+                <div id="faq-ans-3" class="hidden p-6 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50">
+                    Ешқандай қосымша қымбат VR немесе AR көзілдіріктер талап етілмейді. Оқушылардың қарапайым заманауи смартфондары жеткілікті. Кез келген Android немесе iOS мобильді құрылғысының камерасы арқылы жұмыс істей береді.
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(4)" class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                    <span>Kundelik жүйесімен біріктіру (интеграция) жасала ма?</span>
+                    <span id="faq-icon-4" class="text-xl text-slate-400 font-normal">+</span>
+                </button>
+                <div id="faq-ans-4" class="hidden p-6 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50">
+                    Иә, Premium тарифтік жоспарында Kundelik жүйесімен оқушылар тізімін және сынып құрамын автоматты түрде синхрондау мүмкіндігі қарастырылған. Бұл мұғалімдердің уақытын айтарлықтай үнемдейді.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. ABOUT US SECTION (БІЗ ТУРАЛЫ) -->
+<section class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-widest text-primary-600 font-bold bg-primary-100 px-3 py-1 rounded-full">Кәсіби команда</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Жобаны әзірлеушілер</h2>
+            <p class="text-slate-600">SmartAdapt жобасын білім беру және технология саласындағы тәжірибелі мамандар жасап шығарды.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Team Member 1 -->
+            <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl text-center space-y-4 hover:shadow-lg transition-all">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-tr from-primary-600 to-green-400 rounded-full flex items-center justify-center text-4xl text-slate-950 font-bold">
+                    👨‍💻
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-slate-900">Жабаев Ермахан</h4>
+                    <p class="text-xs text-primary-600 font-semibold uppercase tracking-wider mt-1">Жоба жетекшісі</p>
+                </div>
+                <p class="text-sm text-slate-500">Технологиялық стартаптарды дамыту және білім беруді цифрландыру бойынша сарапшы.</p>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl text-center space-y-4 hover:shadow-lg transition-all">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-tr from-indigo-600 to-purple-400 rounded-full flex items-center justify-center text-4xl text-slate-950 font-bold">
+                    👩‍🏫
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-slate-900">Дүкенбаева Мақпал</h4>
+                    <p class="text-xs text-indigo-600 font-semibold uppercase tracking-wider mt-1">Педагог-психолог</p>
+                </div>
+                <p class="text-sm text-slate-500">10 жылдан астам еңбек өтілі бар кәсіби психолог, балалар тәрбиесі мен адаптациясы маманы.</p>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl text-center space-y-4 hover:shadow-lg transition-all">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-tr from-orange-500 to-yellow-400 rounded-full flex items-center justify-center text-4xl text-slate-950 font-bold">
+                    🎨
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-slate-900">Амангелдин Айбек</h4>
+                    <p class="text-xs text-orange-600 font-semibold uppercase tracking-wider mt-1">UI/UX Дизайнер</p>
+                </div>
+                <p class="text-sm text-slate-500">Мобильді және веб-интерфейстердің өнімдік дизайны мен 3D визуализация маманы.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 11. CONTACTS SECTION -->
+<section id="contact" class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(34,197,94,0.1),transparent_45%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Contact details -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-primary-400 font-bold bg-primary-950/50 border border-primary-500/20 px-3 py-1 rounded-full">Байланысу</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">SmartAdapt-ты мектебіңізге енгізіңіз</h2>
+                    <p class="text-slate-400">Демонстрация алу, сынақ мерзімін қосу немесе кездесу жоспарлау үшін бізге хабарласыңыз.</p>
+                </div>
+
+                <!-- Icons list -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-primary-400 font-bold">
+                            📞
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Байланыс телефоны:</span>
+                            <a href="tel:+77003542242" class="text-base font-bold text-white hover:text-primary-400 transition-colors">+7 700 354 22 42</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-primary-400 font-bold">
+                            ✉
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Электронды пошта:</span>
+                            <a href="mailto:ermahan_zh.h@mail.ru" class="text-base font-bold text-white hover:text-primary-400 transition-colors">ermahan_zh.h@mail.ru</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instant social messaging CTA buttons -->
+                <div class="flex flex-wrap gap-3 pt-4">
+                    <a href="https://wa.me/77003542242" target="_blank" class="flex-1 min-w-[140px] px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-slate-950 font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors">
+                        💬 WhatsApp
+                    </a>
+                    <a href="https://t.me/ermahan_zh_h" target="_blank" class="flex-1 min-w-[140px] px-4 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors">
+                        ✈ Telegram
+                    </a>
+                </div>
+
+                <!-- Simulated Map representation -->
+                <div class="rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 h-48 relative">
+                    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:24px_24px] opacity-40"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                        <span class="text-3xl animate-bounce">📍</span>
+                        <p class="text-xs font-bold text-white mt-1">Астана қаласы, Қазақстан</p>
+                        <p class="text-[9px] text-slate-400">SmartAdapt Бас кеңсесі</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beautiful client-side mock registration form -->
+            <div class="lg:col-span-7 bg-slate-800/40 border border-slate-700/50 p-8 rounded-3xl space-y-6">
+                <h3 class="text-xl font-bold">Сұраныс қалдыру</h3>
+                <p class="text-sm text-slate-400">Деректерді толтырыңыз. Біз сізбен 15 минут ішінде байланысып, мектебіңізге тегін тесттік рұқсат береміз.</p>
+                
+                <form onsubmit="submitContactForm(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Аты-жөніңіз:</label>
+                            <input type="text" required placeholder="Есіміңізді жазыңыз" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Байланыс телефоны:</label>
+                            <input type="tel" required placeholder="+7 (700) 000-00-00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-500">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Мектеп атауы немесе қаласы:</label>
+                            <input type="text" required placeholder="Мысалы, Астана №83 гимназия" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Қызықтырған тариф:</label>
+                            <select class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-500">
+                                <option>Standard (Ең танымал)</option>
+                                <option>Starter (Шағын мектептер)</option>
+                                <option>Premium (Ірі мектептер)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Қосымша хабарлама (Қалауыңыз бойынша):</label>
+                        <textarea rows="3" placeholder="Мектебіңіздің ерекшеліктері туралы жазыңыз..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary-600 to-green-500 text-slate-950 font-black rounded-xl hover:opacity-95 transition-all text-center">
+                        Тегін Демо-нұсқаны Алу
+                    </button>
+                </form>
+
+                <!-- Toast submission alert -->
+                <div id="form-success" class="hidden p-4 bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-sm font-bold rounded-xl text-center">
+                    🎉 Рахмет! Сіздің сұранысыңыз қабылданды. Менеджер сізбен жақын арада байланысады.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-600 to-brand-indigo flex items-center justify-center text-white font-black text-sm">
+                    S
+                </div>
+                <span class="text-sm font-bold text-white">SmartAdapt.kz</span>
+            </div>
+            
+            <p class="text-xs">
+                &copy; 2026 SmartAdapt. Барлық құқықтар қорғалған. Мектептерге арналған AI & AR SaaS Платформасы.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+    // Mobile Drawer controller
+    function toggleMobileMenu() {
+        const drawer = document.getElementById('mobile-menu');
+        drawer.classList.toggle('hidden');
+    }
+
+    // Live Prototype Tab Switcher
+    function switchSandboxTab(role) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.sandbox-tab');
+        tabs.forEach(tab => tab.classList.add('hidden'));
+
+        // Show select tab
+        const activeTab = document.getElementById(`tab-${role}`);
+        if(activeTab) {
+            activeTab.classList.remove('hidden');
+        }
+
+        // Reset button active styling
+        const buttons = [
+            { id: 'btn-student', activeClass: 'bg-primary-600', textClass: 'text-white' },
+            { id: 'btn-psychologist', activeClass: 'bg-purple-600', textClass: 'text-white' },
+            { id: 'btn-teacher', activeClass: 'bg-blue-600', textClass: 'text-white' },
+            { id: 'btn-director', activeClass: 'bg-emerald-600', textClass: 'text-slate-950' }
+        ];
+
+        buttons.forEach(btn => {
+            const btnEl = document.getElementById(btn.id);
+            if(btnEl) {
+                // Remove all possible active classes
+                btnEl.classList.remove('bg-primary-600', 'bg-purple-600', 'bg-blue-600', 'bg-emerald-600', 'text-white', 'text-slate-950');
+                btnEl.classList.add('text-slate-400');
+            }
+        });
+
+        // Add proper styling to active button
+        const currentBtn = document.getElementById(`btn-${role}`);
+        const currentConfig = buttons.find(b => b.id === `btn-${role}`);
+        if(currentBtn && currentConfig) {
+            currentBtn.classList.remove('text-slate-400');
+            currentBtn.classList.add(currentConfig.activeClass, currentConfig.textClass);
+        }
+    }
+
+    // Daily emotional check-in interactive responder
+    function setMood(mood) {
+        const feedbackBox = document.getElementById('mood-feedback');
+        if(!feedbackBox) return;
+
+        let txt = "";
+        if(mood === 'happy') {
+            txt = "😊 Тамаша! Көңіл-күйіңіздің жақсы болғаны бізді қуантады. Бүгінгі күнге арналған Buddy тапсырмаларын орындап, жетістіктерді ашыңыз!";
+        } else if(mood === 'neutral') {
+            txt = "😐 Жақсы! Күнделікті қалыпты жағдай. Бүгін мектепте жаңа дос тауып сөйлесуге немесе қызықты кітап оқуға кеңес береміз.";
+        } else if(mood === 'sad') {
+            txt = "😢 Көңіл-күйіңіз түсіп тұр ма? Уайымдамаңыз. Платформа бұл туралы психологқа белгі берді. Жақын арада сізге мектеп Buddy көмекшісі келеді.";
+        } else if(mood === 'stressed') {
+            txt = "🤯 Жүктеме немесе мазасыздық жоғары. Мектеп психологі сізге дем алу жаттығуларын жіберді. Оларды 'Тапсырмалар' бөлімінен көре аласыз.";
+        } else if(mood === 'angry') {
+            txt = "😠 Ашу немесе реніш бар ма? Эмоцияны сыртқа дұрыс шығару маңызды. Buddy-ге жазыңыз немесе мектеп психологімен кездесуге жазылыңыз.";
+        }
+
+        feedbackBox.innerHTML = txt;
+        feedbackBox.classList.add('scale-105');
+        setTimeout(() => feedbackBox.classList.remove('scale-105'), 200);
+    }
+
+    // Student task completion feedback
+    function toggleStudentTask(checkbox) {
+        if(checkbox.checked) {
+            showNotification("🎉 Тапсырма сәтті орындалды! Жетістік деңгейіңіз артты.");
+        }
+    }
+
+    // Simulate messaging student buddy
+    function simulateBuddyMessage() {
+        showNotification("💬 Тәлімгерге хабарлама жіберілді. Сағат 15:00-де кездесу белгіленді.");
+    }
+
+    // Trigger diagnostics for psychologist
+    function triggerAiDiagnosis() {
+        const textBlock = document.getElementById('psychologist-ai-panel');
+        if(textBlock) {
+            textBlock.innerHTML = `
+                <div class="flex items-center gap-2 text-xs font-mono text-purple-400">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
+                    AI_DIAGNOSING: PROCESSING_SURVEYS...
+                </div>
+                <p class="text-xs text-slate-300">
+                    Жасанды интеллект 124 оқушының жауаптары мен мінез-құлқын талдап жатыр. Күте тұрыңыз...
+                </p>
+            `;
+
+            setTimeout(() => {
+                textBlock.innerHTML = `
+                    <div class="flex items-center gap-2 text-xs font-mono text-purple-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                        AI_DIAGNOSIS_COMPLETED
+                    </div>
+                    <p class="text-xs text-slate-300">
+                        Талдау аяқталды. Жалпы мектептегі бейімделу деңгейі тұрақты. Тәуекел тобындағы оқушылар тізімі жаңартылды. Жаңа қауіптер табылған жоқ.
+                    </p>
+                `;
+                showNotification("🤖 Жасанды интеллект талдауы сәтті аяқталды!");
+            }, 1500);
+        }
+    }
+
+    // Download reports simulated
+    function downloadPsychologistReport() {
+        showNotification("📥 Психологтың толық есебі 'SmartAdapt_Report.pdf' ретінде жүктелді (Симмуляция)");
+    }
+
+    // Contact psychologist inside teacher dashboard
+    function contactPsychologist(studentName) {
+        showNotification(`🧠 Психолог Дүкенбаева Мақпалға ${studentName} бойынша жедел хат жіберілді.`);
+    }
+
+    // Assign Buddy from teacher
+    function assignBuddy() {
+        showNotification("🤝 Жаңа оқушыға жоғары сыныптан тәлімгер (Buddy) сәтті тағайындалды!");
+    }
+
+    // Export Excel report simulated
+    function exportExcelReport() {
+        showNotification("📊 Мектеп көрсеткіштері 'SmartAdapt_Dashboard.xlsx' ретінде жүктелді (Симмуляция)");
+    }
+
+    // Open detailed student risk information
+    function openRiskDetail(name, grade, rate) {
+        showNotification(`📝 ${name} (${grade} сыныбы) - Бейімделу көрсеткіші: ${rate}. Психологқа жеке кеңес алу ұсынылды.`);
+    }
+
+    // Shared internal notification toast triggers
+    function showNotification(message) {
+        const notif = document.getElementById('sandbox-notification');
+        if(!notif) return;
+        notif.innerText = message;
+        notif.classList.remove('hidden');
+        
+        // Hide after 3.5s
+        setTimeout(() => {
+            notif.classList.add('hidden');
+        }, 3500);
+    }
+
+    // FAQ Accordion logic
+    function toggleFaq(index) {
+        const ans = document.getElementById(`faq-ans-${index}`);
+        const icon = document.getElementById(`faq-icon-${index}`);
+        if(ans && icon) {
+            ans.classList.toggle('hidden');
+            if(ans.classList.contains('hidden')) {
+                icon.innerText = "+";
+            } else {
+                icon.innerText = "-";
+            }
+        }
+    }
+
+    // Client contact Form Submission Simulator
+    function submitContactForm(event) {
+        event.preventDefault();
+        const successBox = document.getElementById('form-success');
+        if(successBox) {
+            successBox.classList.remove('hidden');
+            event.target.reset(); // Clear form fields
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        }
+    }
+</script>
+</body>
+</html>
